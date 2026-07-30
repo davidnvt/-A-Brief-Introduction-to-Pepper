@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: A Brief Introduction to Pepper | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 100px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <!-- LEFT: READING PASSAGE (không in đậm) -->
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-graduation-cap"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1><i class="fas fa-seedling"></i> A Brief Introduction to Pepper</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <p>Pepper, the spice, comes from the berries of a plant that is a woody climbing vine. In the botanical world, pepper belongs to a genus of plants called Piper. This genus was created in 1753 by Carl Linnaeus, the Swedish botanist whose system for classifying plants is still in use today. He placed seventeen species in the piper genus and probably used the ancient Greek name for black pepper, <em>Peperi</em>, as the basis for the group.</p>
+
+        <p>Pepper isn't a fast-maturing plant. It takes several years for the branching woody vines to mature, and during their growth the vines can reach up to thirty feet. The pepper berries — which grow in clusters and dangle from the vines — are picked by hand when they are ready for harvesting, which usually begins two or three years after the vine is first planted. Black pepper is picked when the berries are still green, while white pepper is picked later, when the berries have turned from green to red. Preparing the berries for sale involves a lengthy process of drying, cleaning and sorting. Once the berries have been dried, they are then referred to as peppercorns, and these are what are used in food preparation around the world.</p>
+
+        <p>The pepper plant loves the warm, humid, rainy tropics, in a narrow band around the equator. Pepper also requires well-drained soils, and its preferred habitat is forests. Unshaded plants which are exposed too long to the sun will not yield many berries. The colourful mixes of whole peppercorns seen in many markets today contain green and black peppercorns. Although there are pink peppercorns, the ripest berries, these are more fragile and are therefore more costly than other kinds. This is why there are few of them in a peppercorn mix.</p>
+
+        <p>No one knows when the first human bit into a peppercorn and decided it would taste good on a piece of meat or in a vegetable stew, but in the West it was the ancient Romans who apparently first made pepper an essential part of their meals. Food was only part of the reason for pepper's popularity; health played an equally important role. In the Roman Empire, pepper was employed to relieve the pain that was a common consequence of numerous medical conditions and complaints. If you showed signs of a fever, it was common practice to be given a liquid that had some pepper in it.</p>
+
+        <p>The Romans were not the first to embrace pepper as a medicine. Belief in the spice's considerable usefulness is reflected in India's ancient Ayurvedic system of medicine, which is more than three thousand years old. In Sanskrit (a language of ancient India), black pepper is known as maricha or marica, meaning an ability to get rid of poison, which suggests it was used in patients for this purpose. Pepper was also believed by the Indians to have other qualities as well. For example, physicians would frequently apply pepper-based lotions to reduce the effects of decay in teeth, which made it an extremely popular remedy.</p>
+
+        <p>In the Middle Ages (5th-15th centuries), black pepper's renown made it a must-have item for the European wealthy, who loved the spice. At that time, pepper was guarded by servants in royal households and kept in the private wardrobes of the rich. It was considered a privilege to cook with pepper and many of the recipes from the period called for substantial quantities of pepper, which might be considered very unappetising today. But for most people, pepper was too expensive. In the year 1439, a pound of pepper was roughly equal to more than two days' pay in England. Meanwhile, pepper could be exchanged for gold, and also became a form of payment for people's work. In some of the larger cities, it was even possible to use pepper as rent in some kinds of accommodation. Employees in the pepper industry were not allowed to have pockets in their jackets or trousers so that this valuable commodity would not be stolen.</p>
+
+        <p>The huge demand for pepper and the money it could bring encouraged people to risk adventure on foreign oceans and in foreign lands, and it is within this context that the story of pepper really begins.</p>
+    </div>
+
+    <!-- RIGHT: QUIZ PANEL -->
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // Correct answers
+    const correctAnswers = {
+        q1: "FALSE",
+        q2: "NOT GIVEN",
+        q3: "FALSE",
+        q4: "TRUE",
+        q5: "FALSE",
+        q6: "TRUE",
+        q7: "pain",
+        q8: "liquid",
+        q9: "poison",
+        q10: "teeth",
+        q11: "wardrobes",
+        q12: "recipes",
+        q13: "pockets"
+    };
+
+    // Explanation texts
+    const explanationTexts = {
+        1: "Paragraph 1 states that Linnaeus's system for classifying plants is 'still in use today', so it has NOT been replaced → FALSE.",
+        2: "The passage only says Linnaeus used the ancient Greek name 'Peperi'. There is no information about whether the Greeks borrowed the word from another language → NOT GIVEN.",
+        3: "Paragraph 2: 'The pepper berries ... are picked by hand' — machines are NOT used → FALSE.",
+        4: "Paragraph 2: black pepper is picked when green, white pepper when berries have turned red → white is riper → TRUE.",
+        5: "Paragraph 3: 'Unshaded plants which are exposed too long to the sun will not yield many berries' → they do NOT need a lot of sunlight → FALSE.",
+        6: "Paragraph 3: pink peppercorns are 'more fragile and are therefore more costly' → TRUE.",
+        7: "Paragraph 4: 'pepper was employed to relieve the pain' → answer: pain.",
+        8: "Paragraph 4: for fever, people were 'given a liquid that had some pepper in it' → answer: liquid.",
+        9: "Paragraph 5: Sanskrit name maricha means 'ability to get rid of poison' → answer: poison.",
+        10: "Paragraph 5: pepper lotions applied 'to reduce the effects of decay in teeth' → answer: teeth.",
+        11: "Paragraph 6: pepper was 'kept in the private wardrobes of the rich' → answer: wardrobes.",
+        12: "Paragraph 6: 'many of the recipes from the period called for substantial quantities of pepper' → answer: recipes.",
+        13: "Paragraph 6: employees were 'not allowed to have pockets' → answer: pockets."
+    };
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+        q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    function isAnswerCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        const expected = correctAnswers[qId];
+        if (qId.startsWith('q') && qId !== 'q1' && qId !== 'q2' && qId !== 'q3' && qId !== 'q4' && qId !== 'q5' && qId !== 'q6') {
+            // notes answers: so sánh không phân biệt hoa thường, trim
+            return userVal.trim().toLowerCase() === expected.toLowerCase();
+        }
+        return userVal === expected;
+    }
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // True/False/Not Given (1-6)
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 1–6</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given in the reading passage?<br><br>
+                In boxes <strong>1-6</strong> on your answer sheet, write:<br><br>
+                <strong>TRUE</strong> &nbsp;&nbsp;&nbsp;&nbsp; if the statement agrees with the information<br>
+                <strong>FALSE</strong> &nbsp;&nbsp;&nbsp; if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> &nbsp; if there is no information on this
+            </div>`;
+
+        const tfStatements = {
+            1: "Carl Linnaeus' method for categorising plants has been replaced by a better one.",
+            2: "The ancient Greeks originally took the word for pepper from another language.",
+            3: "Machines are used to harvest pepper berries.",
+            4: "White pepper berries are riper than black pepper berries when they are picked.",
+            5: "Pepper vines need a lot of sunlight to produce a large harvest of berries.",
+            6: "Pink peppercorns are more expensive to buy than other varieties."
+        };
+
+        for (let i = 1; i <= 6; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+
+        // Notes completion (7-13) with inline inputs
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 7–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.<br><br>
+                Write your answers in boxes <strong>7-13</strong> on your answer sheet.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.8;">
+                <p><strong>Ancient Rome</strong><br>
+                • the Romans used pepper to reduce <span class="summary-input"><input type="text" id="note-7" placeholder="7" ${submitted ? 'disabled' : ''} value="${userAnswers.q7}"></span> caused by many health issues<br>
+                • <span class="summary-input"><input type="text" id="note-8" placeholder="8" ${submitted ? 'disabled' : ''} value="${userAnswers.q8}"></span> containing pepper was used as medicine to bring down high temperatures</p>
+                
+                <p><strong>India</strong><br>
+                • pepper has been used in Ayurvedic medicine for thousands of years<br>
+                • pepper was thought to be able to extract <span class="summary-input"><input type="text" id="note-9" placeholder="9" ${submitted ? 'disabled' : ''} value="${userAnswers.q9}"></span> from people, as indicated by its name in Sanskrit<br>
+                • pepper was used to treat problems with people's <span class="summary-input"><input type="text" id="note-10" placeholder="10" ${submitted ? 'disabled' : ''} value="${userAnswers.q10}"></span></p>
+                
+                <p><strong>Uses in Europe in the Middle Ages</strong><br>
+                • in wealthy households, pepper was stored in <span class="summary-input"><input type="text" id="note-11" placeholder="11" ${submitted ? 'disabled' : ''} value="${userAnswers.q11}"></span><br>
+                • <span class="summary-input"><input type="text" id="note-12" placeholder="12" ${submitted ? 'disabled' : ''} value="${userAnswers.q12}"></span> written at that time required large amounts of pepper<br>
+                • rent could be paid in the form of pepper in city areas<br>
+                • people who worked with pepper had to wear clothes without <span class="summary-input"><input type="text" id="note-13" placeholder="13" ${submitted ? 'disabled' : ''} value="${userAnswers.q13}"></span> to discourage theft</p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        container.innerHTML = tfHtml + notesHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+
+        if (!submitted) {
+            // Bind note inputs (7-13)
+            for (let i = 7; i <= 13; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // Bind TF radio buttons (1-6)
+            for (let i = 1; i <= 6; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            // Nếu đã submit, hiển thị lại giải thích (khi reset render lại)
+            evaluateQuiz();
+        }
+    }
+
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        for (let i = 1; i <= 13; i++) {
+            if (isAnswerCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+
+        // Hiển thị giải thích cho TF (1-6)
+        for (let i = 1; i <= 6; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correct = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correct);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correct}<br><br><strong>📖 Explanation:</strong> ${explanationTexts[i]}`;
+                expDiv.classList.add('show');
+            }
+        }
+
+        // Hiển thị giải thích cho notes (7-13)
+        let notesExpl = `<strong>📝 Notes (7-13) results:</strong><br>`;
+        for (let i = 7; i <= 13; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const correct = correctAnswers[qid];
+            const ok = isAnswerCorrect(qid, userAnswers[qid]);
+            notesExpl += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: "${correct}")</div>`;
+            notesExpl += `<div class="word-detail">💡 ${explanationTexts[i]}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExpl;
+            notesExpDiv.classList.add('show');
+        }
+
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+
+        // Disable tất cả các input và button (trừ reset)
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+            q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
